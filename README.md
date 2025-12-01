@@ -12,6 +12,17 @@ A modern, responsive dashboard and user interface for [MISP](https://www.misp-pr
 - **Modern UI**: Built with Shadcn UI for a clean, accessible, and consistent design.
 - **GeoIP Integration**: Visualizes IP attributes on a world map.
 
+## Screenshots
+
+### Dashboard
+![Dashboard](docs/dashboard.png)
+
+### Feed Management
+![Feed Management](docs/feeds.png)
+
+### Attribute Explorer
+![Attribute Explorer](docs/attributes.png)
+
 ## Prerequisites
 
 - **Node.js**: v18.17 or later.
