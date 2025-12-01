@@ -23,6 +23,11 @@ A modern, responsive dashboard and user interface for [MISP](https://www.misp-pr
 ### Attribute Explorer
 ![Attribute Explorer](docs/attributes.png)
 
+### Global Search
+![Global Search](docs/search.png)
+
+The application features a powerful global search accessible via the sidebar or by pressing `Cmd+K` (Mac) or `Ctrl+K` (Windows/Linux). This allows you to instantly search across Events, Attributes, Objects, and Galaxies.
+
 ## Prerequisites
 
 - **Node.js**: v18.17 or later.

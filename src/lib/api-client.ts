@@ -120,8 +120,8 @@ export class MispClient {
   }
 
   // Attributes
-  async getAttributes(body: unknown) {
-      return this.fetch("/attributes/restSearch", "post", { body, returnHeaders: true });
+  async getAttributes(body: unknown, returnHeaders: boolean = false) {
+      return this.fetch("/attributes/restSearch", "post", { body, returnHeaders });
   }
 
   async getAttributeStatistics(context: "type" | "category", percentage: boolean = false) {

@@ -23,24 +23,30 @@ export default async function AttributesPage({
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data, headers } = await mispClient.getAttributes(body) as any
+  const { data, headers } = await mispClient.getAttributes(body, true) as any
   const attributes = data.response?.Attribute || data.Attribute || []
   
   let total = parseInt(headers.get('x-result-count') || '0') || data.response?.count || data.count || 0
 
-  // If no query is present, try to get the real total from statistics because restSearch caps the count
+  // If no query is present, try to get the total from recent events to match the dashboard
   if (!query) {
     try {
+      // Fetch recent events to calculate total attributes (matching Dashboard logic)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const stats = await mispClient.getAttributeStatistics("type") as any;
-      if (stats) {
-         const statsTotal = Object.values(stats).reduce((a: any, b: any) => Number(a) + Number(b), 0) as number;
-         if (statsTotal > total) {
-            total = statsTotal;
-         }
+      const eventsData = await mispClient.getEvents(100, 1) as any;
+      const events = Array.isArray(eventsData) ? eventsData : (eventsData?.response || []);
+      
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const dashboardTotal = events.reduce((acc: number, e: any) => {
+          const count = e?.Event?.attribute_count ? parseInt(e.Event.attribute_count) : 0;
+          return acc + (isNaN(count) ? 0 : count);
+      }, 0);
+
+      if (dashboardTotal > 0) {
+          total = dashboardTotal;
       }
     } catch (e) {
-      console.error("Failed to fetch attribute statistics for total count", e);
+      console.error("Failed to fetch events for attribute count", e);
     }
   } else {
       // If there is a query, and we hit the limit (meaning X-Result-Count might be capped),
